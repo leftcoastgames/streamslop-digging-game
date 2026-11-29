@@ -1341,3 +1341,70 @@ docs now say so:
   pour-vs-ergonomic rate, relaunch-after-sell instant, snow uselessness
   watched, feel checklist in full), then the build ritual.
 
+
+
+## Entry #7 — 2026-11-28 — the sandbox: two parked experiments; UBC [Source] staged
+
+**The EXPERIMENT/ ruling.** corey ruled a local sandbox at the repo root:
+`EXPERIMENT/` parks out-of-project deliveries and proofs of concept —
+gitignored, local-only, never shipped from there, never history. The
+project-map audit joins it to addons/ in SKIP_DIRS (the auditor rglobs the
+repo root and ignores .gitignore, so parked deliveries turned gate 1 red on
+disk — 18 .gd files, 253 docstring issues — committed or not). Gates stay
+scoped to the game project: godot/ only. Audit green (33 files / 261 funcs,
+the map regenerates unchanged); attr_lint green (97). Housekeeping in the
+same session: `Archive.tar.gz` (a 906 MB docs/+godot/ snapshot, 796 MB of it
+.godot cache, byte-verified identical to HEAD) ignored as a safety copy, and
+tags v0.0.3 and v0.0.4 — local-only since their gates — pushed to both
+remotes (gitea + github).
+
+**Parked: combat_layer (delivered 2026-10-25, staged into the sandbox
+2026-11-28).** A standalone delivery, NOT integrated — no file has entered
+godot/; dig.gd and the {dig} verb are untouched. pmove.gd (a faithful port
+of ioquake3's bg_pmove.c + bg_slidemove.c; GPL-2.0 lineage, noted for the
+day anything from it ships), melee.gd (3 tiers × 7 zones, poise, heavy-only
+shovel jump), weapons.gd (the [ ] rack: shovel/rocket/grenade/mine/flame),
+projectiles.gd (CCD, craters through the diglog choke point, mines, flame),
+plus its own headless harness (231 checks; own project.godot with stub
+DirtBus/GameState autoloads). The no-tests law stands for godot/ — the
+harness is the experiment's rig, wired into no gate, no CI. Its README
+targets a slightly older game snapshot (the bracket handler it says to
+remove died in 0.0.5 pt2). Phase order ruled by corey: character
+customization first, then melee.
+
+**Parked: body_type_morph_poc (2026-11-28).** The character-customization
+slider proof of concept (from ~/Downloads): `addons/body_type_morph/`
+(seven scripts — BodyTypeCharacter/Table/Builder/Modifier/Mesh/Correctives/
+Retarget, plus correctives/regular_characters.res) moves one Quaternius base
+character between Teen (0) / Regular (0.5) / Superhero (1) at runtime — a
+rig layer (per-bone joint offsets through a SkeletonModifier3D) and a
+thickness layer (per-bone cross-section blend shapes), per-part sliders, a
+nearest-real-mesh swap mode, skinned props that follow the body
+(attach_skinned). Verified on Godot 4.3 and 4.7.2 (the pinned engine). It
+has no project.godot of its own: the demo hosts inside the vendor's Godot
+project (see the staging below). Carried into the next phase: (a) the docs
+are the turn-3 state while the code looks newer (correctives/retarget are
+turn 4's "skin binds follow the slider"); the turn4_update/README the
+package names is NOT in ~/Downloads — its numbers and checklist are
+unverified until it turns up; (b) runtime geometry vs. GDD §6b's "runtime
+is state, never geometry" is an open tension — the PoC's own
+recommendation (morph while dragging, swap to the nearest authored body at
+0/0.5/1) and Blender-authored correctives are the law-compatible path; a
+ruling for the next phase; (c) its tools hard-code the authoring sandbox's
+paths. The addon computes everything from the three reference characters of
+one sex; the pack's files are not modified by it.
+
+**Universal Base Characters [Source] staged** (assets_unimplemented/quaternius/
+universal-base-characters-source/, 872 MB, CC0 per License_Source.txt — the
+2026-11-28 section of that folder's ATTRIBUTION.md carries the details):
+all six bodies (Teen/Regular/Superhero × M/F) as rigged .blend (FullBody /
+Only Head / Upper Body), Godot-UE glTF + FBX exports, full texture sets,
+hairstyle .blends + rigged exports, and the vendor's Godot project
+(Engine Projects/Godot/quaternius/, 172 MB — the host the morph PoC's demo
+expects, addons/quaternius/universalbasecharacters/). Key find: the Source
+export Superhero_Female_FullBody.{gltf,bin} (2025-12-16, bin 990,808 B) is
+the COMPLETE female Superhero — the vendor pair, superseding the PoC's
+rebuilt pair (which carried a merged-weights caveat); the engine project's
+copy under the same name is the truncated upper-body export the PoC
+diagnosed. The free [Standard] kit stays staged as
+universal-base-characters/, unchanged.
