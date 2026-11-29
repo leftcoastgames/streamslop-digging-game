@@ -458,11 +458,12 @@ func _build_shadow_ghost(avatar: Node3D) -> void:
 func _mirror_ghost_skeleton() -> void:
 	if _ghost_skeleton == null or _skeleton == null:
 		return
+	var head_name: String = _skeleton.get_bone_name(_head_idx) if _head_idx != -1 else ""
 	for i in _skeleton.get_bone_count():
 		var bone_name := _skeleton.get_bone_name(i)
 		_ghost_skeleton.set_bone_pose_position(i, _skeleton.get_bone_pose_position(i))
 		_ghost_skeleton.set_bone_pose_rotation(i, _skeleton.get_bone_pose_rotation(i))
-		_ghost_skeleton.set_bone_pose_scale(i, Vector3.ONE if bone_name == HEAD_BONE else _skeleton.get_bone_pose_scale(i))
+		_ghost_skeleton.set_bone_pose_scale(i, Vector3.ONE if bone_name == head_name else _skeleton.get_bone_pose_scale(i))
 
 
 ## Register UAL2 as a second library ("ual2/...") so future actions can play its clips.
@@ -534,6 +535,13 @@ func _load_avatar() -> void:
 	_register_ual2(anim_player)
 	placeholder.visible = false
 	_head_idx = _skeleton.find_bone(HEAD_BONE) if _skeleton != null else -1
+	if _head_idx == -1 and _skeleton != null:
+		# the wardrobe GLB head bone imports as Head_2 (the mesh node owns the plain name): resolve by prefix
+		for i in _skeleton.get_bone_count():
+			if _skeleton.get_bone_name(i).begins_with(HEAD_BONE):
+				_head_idx = i
+				print("player: head bone resolved as %s" % _skeleton.get_bone_name(i))
+				break
 	_update_head_tuck()
 	_build_shadow_ghost(avatar)
 	_wardrobe = WARDROBE_SCRIPT.new()
