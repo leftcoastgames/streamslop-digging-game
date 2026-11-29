@@ -19,7 +19,8 @@ Usage:
 Exit codes: 0 = ok | 1 = style violations | 2 = no .gd files found
 
 streamslop adaptation of witchgame's linter (same rules): lives in tools/
-(ROOT is the repo root), skips addons/ (godot_voxel ships third-party .gd),
+(ROOT is the repo root), skips addons/ (godot_voxel ships third-party .gd)
+and EXPERIMENT/ (the local sandbox),
 drops witchgame's palette law (streamslop has no palette file), and maps
 paths as true res:// (the godot/ prefix is stripped).
 """
@@ -37,7 +38,9 @@ OUTPUT_FILE = ROOT / "docs" / "PROJECT_MAP.md"
 SCAN_GLOB = "*.gd"
 
 # Skipped anywhere in the tree. addons/: godot_voxel ships third-party .gd.
-SKIP_DIRS = {".godot", ".git", "addons"}
+# EXPERIMENT/: the sandbox -- deliveries parked beside the game are not game
+# scripts, and are not rewritten to house style on arrival.
+SKIP_DIRS = {".godot", ".git", "addons", "EXPERIMENT"}
 
 FUNC_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z_]\w*)\s*\(")
 CLASS_RE = re.compile(r"^class\s+([A-Za-z_]\w*)\b")
