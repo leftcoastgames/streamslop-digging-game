@@ -17,3 +17,12 @@ assets_unimplemented/
 # Blender authoring sources (local-only; a private assets repo is slated
 # for CREDITS -- sources, exports, and license files that cannot ship publicly)
 blender/
+
+# Experiments sandbox (out-of-project deliveries and proofs of concept;
+# parked beside the game, never shipped from here -- the project-map
+# audit skips it for the same reason)
+EXPERIMENT/
+
+# Local backup tarballs (full docs/+godot/ snapshots incl. the engine
+# cache; byte-verified against HEAD -- a safety copy, not history)
+*.tar.gz
