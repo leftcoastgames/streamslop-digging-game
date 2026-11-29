@@ -153,6 +153,45 @@
    "paths": ["meshes/quaternius/survival/Shovel_Stairs.obj", "meshes/quaternius/survival/Shovel_Stairs.mtl"]},
   {"id": "char_worker", "name": "Worker (Ultimate Modular Men, 10,534 verts)", "author": "Quaternius", "license": "CC0",
    "verts": 10534,
-   "paths": ["characters/quaternius/worker/Worker.gltf"]}
+   "paths": ["characters/quaternius/worker/Worker.gltf"]},
+  {"id": "char_ubc_bodies_f",  "name": "UBC Female bodies: Teen/Regular/Superhero (Source)", "author": "Quaternius", "license": "CC0",
+   "verts": 7308,
+   "paths": [
+     "characters/quaternius/ubc/Regular_Female_FullBody.gltf",
+     "characters/quaternius/ubc/Regular_Female_FullBody.bin",
+     "characters/quaternius/ubc/Teen_Female_FullBody.gltf",
+     "characters/quaternius/ubc/Teen_Female_FullBody.bin",
+     "characters/quaternius/ubc/Superhero_Female_FullBody.gltf",
+     "characters/quaternius/ubc/Superhero_Female_FullBody.bin",
+     "characters/quaternius/ubc/T_Eye_Brown.png",
+     "characters/quaternius/ubc/T_Eye_Normal.png",
+     "characters/quaternius/ubc/T_Hair_2_BaseColor.png",
+     "characters/quaternius/ubc/T_Hair_2_Normal.png",
+     "characters/quaternius/ubc/T_Regular_Female_Dark_BaseColor_png.png",
+     "characters/quaternius/ubc/T_Regular_Female_Normal_png.png",
+     "characters/quaternius/ubc/T_Regular_Female_Roughness_png.png",
+     "characters/quaternius/ubc/T_Teen_Female_Dark_BaseColor_png.png",
+     "characters/quaternius/ubc/T_Teen_Female_Normal.png",
+     "characters/quaternius/ubc/T_Teen_Female_Roughness_png.png",
+     "characters/quaternius/ubc/T_Superhero_Female_Dark_BaseColor.png",
+     "characters/quaternius/ubc/T_Superhero_Female_Normal.png",
+     "characters/quaternius/ubc/T_Superhero_Female_Roughness.png"
+   ]},
+  {"id": "char_outfits_q_f",   "name": "Modular Fantasy Outfits: Female Ranger + Peasant (free)", "author": "Quaternius", "license": "CC0",
+   "paths": [
+     "characters/quaternius/outfits/Female_Ranger.gltf",
+     "characters/quaternius/outfits/Female_Ranger.bin",
+     "characters/quaternius/outfits/Female_Peasant.gltf",
+     "characters/quaternius/outfits/Female_Peasant.bin",
+     "characters/quaternius/outfits/T_Ranger_BaseColor.png",
+     "characters/quaternius/outfits/T_Ranger_Normal.png",
+     "characters/quaternius/outfits/T_Ranger_ORM.png",
+     "characters/quaternius/outfits/T_Peasant_BaseColor.png",
+     "characters/quaternius/outfits/T_Peasant_Normal.png",
+     "characters/quaternius/outfits/T_Peasant_ORM.png",
+     "characters/quaternius/outfits/T_Regular_Female_Dark_BaseColor.png",
+     "characters/quaternius/outfits/T_Regular_Female_Normal.png",
+     "characters/quaternius/outfits/T_Regular_Female_Roughness.png"
+   ]}
 ]
 
