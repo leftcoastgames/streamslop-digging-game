@@ -1408,3 +1408,56 @@ rebuilt pair (which carried a merged-weights caveat); the engine project's
 copy under the same name is the truncated upper-body export the PoC
 diagnosed. The free [Standard] kit stays staged as
 universal-base-characters/, unchanged.
+
+## Entry #8 - 2026-11-29 - the character-creator merge: Phase 0 ground truth; Phase 1a lands
+
+Rulings by corey at the plan gate: default body 0.5 (Regular - the packs native fit,
+everything exact); female only for now (male deferred); the capsule stays 1.8 m at every
+body type and the FP eye height follows the head instead; the height slider ships
+player-facing; the morph addon lands conformed in scripts/player (not addons/); the GDD 6b
+no-runtime-geometry clause gets amended to sanction sliders for the player own body (draft
+pending); the turn-4 update README is gone and stays gone. The body region split: probe
+first, split only if the unsplit body clips.
+
+**Phase 0 ground truth (probe_body_type.gd, PROBE_MODE=parity|anim|table|outfit|perf).**
+The Source bodies import with the pack bone names intact (no humanoid rename) and UAL1
+animates all 65 of them by name - clips played the game way on the Source Regular rig and
+the shipped GLB agree to 0.0 mm mean and worst across every bone at four samples (position
+keys exist only on pelvis). The morph table builds complete on the Source bodies: 65/65 rows
+on both reference ends, and the baked correctives match them exactly - 17,620 lookups, 0
+misses, 0/65 joints displaced at value 0.5. Both free outfits attach through attach_skinned
+and rename to the wardrobe grammar (13 garment meshes, 8 per-part blend shapes each); a
+slider step with both outfits worn costs worst 3 ms single-group, 14 ms per-part (the ghost
+twin will want its meshes synced throttled). Poke-through sweep with the unsplit body under
+both outfits: 6.8 percent of under-cloth verts at Regular, 9.8 Teen, 13.4 Superhero, 8-10 at
+per-part extremes (ray classifier in-session; counts include cuff and hem openings) - and
+the structural point the sweep produces: hidden skin cannot fight cloth, so the one-time
+Blender region split of the Regular body remains the law-compatible answer and is next on
+corey bench.
+
+**The Head_2 find.** The wardrobe GLB carries a mesh node named Head beside the head bone,
+so Godot imports the bone as Head_2 and find_bone(Head) has returned -1 since 0.0.4 - the
+FP head tuck has been silently inactive, and the ghost mirror strip check (keyed on the
+plain name) was primed to erase the shadow head the day the tuck came back. Fixed in
+5227918: resolve by prefix, strip by the resolved name; headless smoke prints the resolve.
+
+**Phase 1a: the morph lands conformed (8235e7d).** Seven scripts (3,600 lines) in
+scripts/player/body_type_morph, house comment law throughout, the long delivery notes
+preserved in docs/body_type_morph.md, the EXPERIMENT copy untouched as provenance, the
+temporary addons copy deleted. Adaptations beyond comments: 12 multi-line signatures joined
+to the auditor single-line form; 37 authored docstrings for helpers the delivery never
+documented; the baked correctives re-saved as a fresh binary resource whose script path
+points at the conformed module (the delivery resource embedded the dead addons path - it
+loaded script-less and every property read came back null; re-save verified 14,492 keys and
+weights v2). Full probe suite re-run against the port: identical verdicts everywhere.
+
+Probe law additions: nodes added during _initialize of a --script probe do not get _ready -
+call setup() (or whatever builds) explicitly; a runtime error in a probe mode can skip the
+quit and hang the tree - every failure path quits; and the binary .res embeds its script by
+path - moving a scripted resource means re-saving it from the new script, not copying bytes.
+
+Commits this entry: ff5028b assets, 2ab7ae2 probe, 5227918 the Head_2 fix, 8235e7d Phase
+1a. Not pushed yet. Next: corey splits the Regular body in Blender; then 1b (the player
+wears the Source Regular through the module: ghost twin, FP eye from the head, kit keys
+body/height/parts, wardrobe_female.glb retires), 2 outfits as-is, 3 the creator UI, 4
+fine-tuning; GDD 6b + ROADMAP + asset_plan amendment drafts ride the 1b eye pass.
