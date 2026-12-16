@@ -26,3 +26,11 @@ EXPERIMENT/
 # Local backup tarballs (full docs/+godot/ snapshots incl. the engine
 # cache; byte-verified against HEAD -- a safety copy, not history)
 *.tar.gz
+
+# Machine-specific editor settings (the Godot editor path is per-machine;
+# tasks.json stays tracked -- it is portable via ${env:HOME})
+.vscode/settings.json
+
+# Secrets never enter the repo (universal secret law)
+.env
+deploy.local.json

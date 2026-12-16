@@ -1,0 +1,23 @@
+# LICENSE.ASSETS — streamslop digging game
+
+## Original assets by Corey Dunaway — CC BY-SA 4.0
+
+Every asset under `godot/assets/` that is not listed in the third-party
+table below (and not claimed to a third-party source in
+`godot/assets/catalog.json`) is original work, licensed under the Creative
+Commons Attribution-ShareAlike 4.0 International license.
+Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+## Third-party assets — their own licenses (NOT covered by the GPL or CC BY-SA)
+
+| Asset | Author | License | Location |
+|:---|:---|:---|:---|
+| zylann voxel engine addon | Zylann | MIT | `godot/addons/zylann.voxel/` (see its LICENSE.md) |
+| UAL2_Standard.glb | Quaternius | Ultimate Asset License 2.0 | `godot/assets/animations/ual2/` |
+| UAL1_Standard.glb | Quaternius | Ultimate Asset License 1.0 | `godot/assets/anims/quaternius/` |
+| stopwatch.glb | Pixabay contributor | Pixabay license | `godot/assets/meshes/pixabay/` |
+| Pixabay assets (staging) | various Pixabay contributors | Pixabay license | `assets_unimplemented/pixabay/` (git-ignored staging; see its LICENSE-PIXABAY.md) |
+| Quaternius packs (staging) | Quaternius | Ultimate Asset License 2.0 | `assets_unimplemented/quaternius/` (git-ignored staging; see its LICENSE) |
+
+`tools/attr_lint.py` enforces the attribution law: every asset file under
+`godot/assets/` must be claimed in `godot/assets/catalog.json`.

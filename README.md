@@ -1,0 +1,42 @@
+# streamslop digging game
+
+First/third-person hole-digging incremental. One verb: **dig**. One place:
+the hole. One item: the shovel. Dirt is currency. Depth is score. The game
+stays in Early Access for a very long time, during which the digging
+mechanic is never expanded — the world around it accretes unrelated systems
+forever.
+
+Built with Godot 4.7 (voxel terrain via the zylann.voxel addon).
+
+## Status
+
+Pre-release; the roadmap lives in `docs/ROADMAP.md` (0.0.1 → 0.1.0 and
+beyond). The design law is `docs/GDD.md` — when behavior and design
+disagree, the design wins and the code is wrong.
+
+## The gate
+
+```sh
+python3 tools/build_project_map.py   # the comment law + docs/PROJECT_MAP.md
+python3 tools/attr_lint.py           # every asset claimed in catalog.json
+python3 tools/wardrobe_check.py      # the wardrobe law
+```
+
+There are no tests and no gameplay linter — the feel checklist
+(`docs/ROADMAP.md` §4) is the entire regression suite, run by hand at
+milestone gates.
+
+## Layout
+
+- `godot/` — the project (`res://` is this dir's root); `dig.gd` is the heart
+- `docs/` — instructions, ROADMAP, GDD, dev_log, generated `PROJECT_MAP.md`
+- `tools/` — the gates (project map, attribution lint, wardrobe check)
+- `blender/`, `assets_unimplemented/`, `EXPERIMENT/` — local-only staging
+  (git-ignored)
+
+## License
+
+- **Code**: GPL-3.0-or-later — see [`LICENSE`](LICENSE)
+- **Original art**: CC-BY-SA-4.0; third-party assets keep their own
+  licenses — see [`LICENSE.ASSETS`](LICENSE.ASSETS) and
+  `godot/assets/catalog.json`
