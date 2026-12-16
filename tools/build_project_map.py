@@ -18,11 +18,16 @@ Usage:
 
 Exit codes: 0 = ok | 1 = style violations | 2 = no .gd files found
 
-streamslop adaptation of witchgame's linter (same rules): lives in tools/
-(ROOT is the repo root), skips addons/ (godot_voxel ships third-party .gd)
-and EXPERIMENT/ (the local sandbox),
-drops witchgame's palette law (streamslop has no palette file), and maps
-paths as true res:// (the godot/ prefix is stripped).
+The canonical copy lives in standards/tools/ — repos carry identical
+copies; health.sh guards the drift. Per-repo shape comes from flags:
+
+    --project-dir godot         scan only that subtree of the repo; res://
+                                paths still strip a leading godot/
+    --skip EXPERIMENT           add a directory name to the skip set
+                                (repeatable; addons/ and dot-dirs always skip)
+    --palette scripts/render/palette.gd
+                                enable witchgame's palette law: no Color(...)
+                                literal outside the palette file or scripts/testing/
 """
 
 from __future__ import annotations
@@ -33,17 +38,21 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent   # repo root (this script lives in tools/)
+ROOT = Path(__file__).resolve().parent.parent   # repo root (the copy lives in tools/)
 OUTPUT_FILE = ROOT / "docs" / "PROJECT_MAP.md"
 SCAN_GLOB = "*.gd"
 
-# Skipped anywhere in the tree. addons/: godot_voxel ships third-party .gd.
-# EXPERIMENT/: the sandbox -- deliveries parked beside the game are not game
-# scripts, and are not rewritten to house style on arrival.
-SKIP_DIRS = {".godot", ".git", "addons", "EXPERIMENT"}
+# Skipped anywhere in the tree, always. addons/: third-party .gd ships there
+# (godot_voxel et al) and is never rewritten to house style. --skip adds more
+# (streamslop adds EXPERIMENT, its local sandbox).
+BASE_SKIP_DIRS = {".godot", ".git", "addons"}
+SKIP_DIRS = set(BASE_SKIP_DIRS)
+PROJECT_DIR = ""    # --project-dir: scan only this subtree ("" = whole repo)
+PALETTE_FILE = ""   # --palette: the only home for Color(...) literals ("" = law off)
 
 FUNC_RE = re.compile(r"^(?:static\s+)?func\s+([A-Za-z_]\w*)\s*\(")
 CLASS_RE = re.compile(r"^class\s+([A-Za-z_]\w*)\b")
+PALETTE_LITERAL_RE = re.compile(r"\bColor\s*\(")
 
 @dataclass
 class FuncInfo:
@@ -250,6 +259,16 @@ def extract_functions(lines: list, issues: list) -> list:
 
 # --- streamslop adaptation ---------------------------------------------------
 
+def check_palette_literals(res_path: str, lines: list, issues: list) -> None:
+    """The palette law (--palette enables it): no Color(...) constructor
+    outside the palette file and scripts/testing/ -- shipped colors are
+    Palette constants, never literals."""
+    if res_path == PALETTE_FILE or res_path.startswith("scripts/testing/"):
+        return
+    for n, line in enumerate(lines, 1):
+        if PALETTE_LITERAL_RE.search(code_only(line)):
+            issues.append(f"line {n}: Color(...) literal - colors live in {PALETTE_FILE} (the palette law)")
+
 def res_path_of(path: Path) -> str:
     """res:// path of a file: relative to godot/ when inside it."""
     rel = path.relative_to(ROOT)
@@ -263,12 +282,15 @@ def parse_file(path: Path) -> FileInfo:
     info = FileInfo(res_path=res_path_of(path))
     info.top_docstring = extract_top_docstring(lines, info.issues)
     info.funcs = extract_functions(lines, info.issues)
+    if PALETTE_FILE:
+        check_palette_literals(info.res_path, lines, info.issues)
     return info
 
 
 def find_gd_files() -> list:
+    scan_root = ROOT / PROJECT_DIR if PROJECT_DIR else ROOT
     files = []
-    for p in sorted(ROOT.rglob(SCAN_GLOB)):
+    for p in sorted(scan_root.rglob(SCAN_GLOB)):
         if any(part in SKIP_DIRS or part.startswith(".") for part in p.relative_to(ROOT).parts[:-1]):
             continue
         files.append(p)
@@ -304,11 +326,23 @@ def write_map(infos: list) -> None:
 
 
 def main() -> int:
+    global SKIP_DIRS, PROJECT_DIR, PALETTE_FILE
     ap = argparse.ArgumentParser(
         description="Audit GDScript comment style and generate docs/PROJECT_MAP.md.")
     ap.add_argument("--force", action="store_true",
                     help="write the map even when docstring issues are found")
+    ap.add_argument("--project-dir", default="",
+                    help="scan only this subtree of the repo (e.g. godot); "
+                         "res:// paths still strip a leading godot/")
+    ap.add_argument("--skip", action="append", default=[],
+                    help="extra directory name to skip (repeatable)")
+    ap.add_argument("--palette", default="",
+                    help="enable the palette law: no Color(...) literal outside "
+                         "this res:// path or scripts/testing/")
     args = ap.parse_args()
+    PROJECT_DIR = args.project_dir.strip("/")
+    SKIP_DIRS = BASE_SKIP_DIRS | set(args.skip)
+    PALETTE_FILE = args.palette
 
     files = find_gd_files()
     if not files:

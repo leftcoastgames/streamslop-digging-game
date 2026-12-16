@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Comment law + PROJECT_MAP audit
-        run: python3 tools/build_project_map.py
+        run: python3 tools/build_project_map.py --skip EXPERIMENT
       - name: Attribution law (catalog.json claims every asset)
         run: python3 tools/attr_lint.py
       - name: Wardrobe law (the Blender-authored wardrobe bodies)
