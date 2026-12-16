@@ -1,8 +1,9 @@
 # current_plan.md — streamslop digging game
 
-The active plan lives in [`ROADMAP.md`](ROADMAP.md) (the authoritative
-sequencing doc: milestones 0.0.1 → 0.1.0, scope, exit tests, the feel
-checklist). This file records what is in flight between milestones.
+The long-term roadmap lives in [`ROADMAP.md`](ROADMAP.md) (milestones
+0.0.1 → 0.1.0, scope, exit tests, the feel checklist — the human-owned
+horizon). This file records what the agent is doing this turn and
+possibly the next.
 
 ## In flight (2026-12-15)
 

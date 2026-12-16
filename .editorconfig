@@ -6,21 +6,34 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.gd]
-indent_style = tab
-indent_size = 4
+[*.{yml,yaml,md,json,toml}]
+indent_style = space
+indent_size = 2
 
 [*.py]
 indent_style = space
 indent_size = 4
 
-[*.{md,yml,yaml,json,tscn,tres,godot,cfg}]
+[*.{ts,js}]
 indent_style = space
+indent_size = 2
+
+[*.gd]
+indent_style = tab
 indent_size = 4
 
-[*.json]
+[*.rs]
+indent_style = space
 indent_size = 4
 
 [*.sh]
 indent_style = tab
+indent_size = 4
+
+[Makefile]
+indent_style = tab
+
+# Godot stack extension — the engine's own resource formats
+[*.{tscn,tres,godot,cfg}]
+indent_style = space
 indent_size = 4

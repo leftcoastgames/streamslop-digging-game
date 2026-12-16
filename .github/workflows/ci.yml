@@ -9,9 +9,12 @@ on:
     branches: [main]
   pull_request:
 
+env:
+  GODOT_VERSION: "4.7.2"
+
 jobs:
   check:
-    name: check (comment law, attribution law, wardrobe law, import)
+    name: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -33,7 +36,7 @@ jobs:
       - name: Godot headless import (resources resolve)
         uses: chickensoft-games/setup-godot@v2
         with:
-          version: 4.7.2
+          version: ${{ env.GODOT_VERSION }}
       - run: godot --headless --import --path godot
 
   secrets:
