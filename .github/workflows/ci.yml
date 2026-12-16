@@ -1,0 +1,43 @@
+name: CI
+
+# streamslop's gate: the comment law, the attribution law, the wardrobe
+# law, and a headless import. There are no tests and no gameplay linter —
+# the feel checklist is human law (docs/ROADMAP.md §4), not CI.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: check (comment law, attribution law, wardrobe law, import)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Comment law + PROJECT_MAP audit
+        run: python3 tools/build_project_map.py
+      - name: Attribution law (catalog.json claims every asset)
+        run: python3 tools/attr_lint.py
+      - name: Wardrobe law (the Blender-authored wardrobe bodies)
+        run: |
+          files="$(git ls-files 'godot/assets/characters/wardrobe/*.glb')"
+          if [ -n "$files" ]; then
+            python3 tools/wardrobe_check.py $files
+          else
+            echo "no wardrobe bodies tracked — wardrobe law vacuously satisfied"
+          fi
+      - name: Godot headless import (resources resolve)
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+      - run: godot --headless --import --path godot
+
+  secrets:
+    uses: leftcoastgames/standards/.github/workflows/secrets-scan.yml@main
+
+  standards:
+    uses: leftcoastgames/standards/.github/workflows/standards-check.yml@main

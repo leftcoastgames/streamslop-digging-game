@@ -1,8 +1,23 @@
 # instructions.md — Agent Rules for streamslop digging game
 
+**mode: build**
+
 **streamslop digging game is a human-directed project. The human owner (corey) leads and
 reviews; the AI agent (Cline, in VS Code) implements. These rules are non-negotiable
 guardrails. Read this file before doing anything.**
+
+The universal law lives in `AGENTS.md` (the shared standards file this repo
+symlinks): boot order, comment law, the gate, the deploy ritual, secret law,
+memory duty, working agreements. This file adds streamslop's specifics.
+
+**Local-only files (git-ignored, never committed):** `.vscode/settings.json`
+carries the machine's Godot editor path — set `godotTools.editorPath.godot4`
+to your Godots binary on a fresh clone. The `check` verb for this repo:
+`python3 tools/build_project_map.py && python3 tools/attr_lint.py &&
+python3 tools/wardrobe_check.py $(git ls-files 'godot/assets/characters/wardrobe/*.glb')`
+(the comment law, the attribution law, and the wardrobe law — there are no
+tests and no linter beyond these, by law).
+
 
 ## 0. Prime directive: human-directed development, AI implementation
 
