@@ -1,24 +1,16 @@
-# Engine cache / generated artifacts -- never useful as context
-.godot/
+# The universal .clineignore base — repos extend it for their stack.
+# (The agent reads this at session start; anything here is noise, not signal.)
 
-# Git internals (inspect history with git commands instead)
+# Git internals — inspect history with git commands instead
 .git/
 
-# Binary assets -- not meaningful as text context. godot/assets/catalog.json
-# stays visible on purpose: it is the law file the linter enforces.
-*.png
-*.jpg
-*.webp
-*.zip
-*.7z
-*.glb
-*.gltf
-*.obj
-*.fbx
-*.blend
-*.wav
-*.ogg
-*.mp3
-*.aseprite
-*.import
-*.uid
+# Installed dependencies — never useful as context
+node_modules/
+
+# Engine cache / generated artifacts
+.godot/
+__pycache__/
+
+# Build output — the sources are the context
+dist/
+target/
