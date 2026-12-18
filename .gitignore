@@ -3,6 +3,12 @@
 .aider*
 __pycache__/
 
+# OS cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
 # Blender backup churn (sources live in blender/; the .blend1 is scratch)
 *.blend1
 
