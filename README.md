@@ -1,4 +1,4 @@
-# streamslop digging game
+# streamslop-digging-game
 
 First/third-person hole-digging incremental. One verb: **dig**. One place:
 the hole. One item: the shovel. Dirt is currency. Depth is score. The game
