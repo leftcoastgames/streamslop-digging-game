@@ -5,3 +5,10 @@
 *.glb binary
 *.blend binary
 *.tar.gz binary
+
+# Godot stack section (standards/templates/gitattributes-godot)
+*.tscn text
+*.tres text
+*.godot text
+*.cfg text
+*.gdshader text

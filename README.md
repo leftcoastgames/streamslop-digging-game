@@ -17,9 +17,11 @@ disagree, the design wins and the code is wrong.
 ## The gate
 
 ```sh
+./tools/check.sh                     # the comment law + the attribution law + the wardrobe law
 python3 tools/build_project_map.py   # the comment law + docs/PROJECT_MAP.md
 python3 tools/attr_lint.py           # every asset claimed in catalog.json
 python3 tools/wardrobe_check.py      # the wardrobe law
+Godot --headless --import --path godot   # the headless import (CI runs it too)
 ```
 
 There are no tests and no gameplay linter — the feel checklist
@@ -33,6 +35,13 @@ milestone gates.
 - `tools/` — the gates (project map, attribution lint, wardrobe check)
 - `blender/`, `assets_unimplemented/`, `EXPERIMENT/` — local-only staging
   (git-ignored)
+
+## Credits
+
+streamslop digging game is built by Corey Dunaway (corey@dunaway.io);
+asset credits are enforced by the catalog (`tools/attr_lint.py`) and
+documented in [`LICENSE.ASSETS`](LICENSE.ASSETS). The fleet conventions
+live in the [standards repo](https://github.com/leftcoastgames/standards).
 
 ## License
 

@@ -15,10 +15,8 @@ memory duty, working agreements. This file adds streamslop's specifics.
 **Local-only files (git-ignored, never committed):** `.vscode/settings.json`
 carries the machine's Godot editor path — set `godotTools.editorPath.godot4`
 to your Godots binary on a fresh clone. The `check` verb for this repo:
-`python3 tools/build_project_map.py && python3 tools/attr_lint.py &&
-python3 tools/wardrobe_check.py $(git ls-files 'godot/assets/characters/wardrobe/*.glb')`
-(the comment law, the attribution law, and the wardrobe law — there are no
-tests and no linter beyond these, by law).
+`./tools/check.sh` — the comment law, the attribution law, and the
+wardrobe law (there are no tests and no linter beyond these, by law).
 
 
 ## 0. Prime directive: human-directed development, AI implementation
@@ -59,9 +57,10 @@ The agent runs audits, engine tasks, and git plumbing itself. Two hard gates:
 - Anything outside the repo — installs, global config, `git push` — needs explicit human
   approval first.
 
-Standing commands (binary is the Godots-managed Godot 4.7.2; also wired into
+Standing commands (binary is the Godots-managed Godot 4.8; also wired into
 `.vscode/tasks.json`):
 
+    ./tools/check.sh                                # the gate — comment law, attribution law, wardrobe law
     python3 tools/attr_lint.py                      # exit 0 = every asset credited
     Godot --headless --editor --quit --path godot   # class rescan after adding/moving scripts
     Godot --path godot                              # run the game
@@ -161,7 +160,7 @@ gate, and a failed checkbox blocks the tag. Do not build test infrastructure. Do
   aim and match the center-sampled glow preview exactly; the diglog replay must
   apply the same shift (diglog_writer.gd).
 - **Asset size benchmarks.** Every asset promoted into `godot/assets/` is
-  checked against the size table in `docs/asset_plan.md` before it ships:
+  checked against the size table in `docs/asset-plan.md` before it ships:
   small item ≤ 500 verts, large item ≤ 1,500, small prop ≤ 3,000, large prop
   ≤ 6,000, actor ≤ 15,000 — the player wardrobe bundle is the sanctioned
   exemption (split-and-load-worn is the future optimization if it ever bites).
