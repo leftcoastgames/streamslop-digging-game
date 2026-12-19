@@ -1,11 +1,11 @@
-# current_plan.md — streamslop digging game
+# Current plan — retired
 
-The long-term roadmap lives in [`ROADMAP.md`](ROADMAP.md) (milestones
-0.0.1 → 0.1.0, scope, exit tests, the feel checklist — the human-owned
-horizon). This file records what the agent is doing this turn and
-possibly the next.
+Activity lives in the issue tracker:
+https://github.com/leftcoastgames/streamslop-digging-game/issues
+(`gh issue list` / `gh issue view`). The horizon lives in
+`docs/ROADMAP.md` (the milestone ladder).
 
-## In flight (2026-12-15)
+This file is kept as a stable pointer so old references land somewhere
+true. Never record activity here — open or update an issue instead
+(AGENTS.md §1/§6; ruled 2026-12-18).
 
-- The LCG standards adoption (licensing, CI running the three gates, the
-  docs/ memory set, the identity sweep).
