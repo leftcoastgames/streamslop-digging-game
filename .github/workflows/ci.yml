@@ -8,13 +8,28 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "45 6 * * 1"
+  workflow_dispatch:
 
 env:
   GODOT_VERSION: "4.8"
 
 jobs:
+  godot-watch:
+    name: the godot-version watcher
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, linux, x64]
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/godot_watch.py
+
   check:
     name: check
+    if: github.event_name != 'schedule'
+
     runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v7
