@@ -4,6 +4,8 @@
 
 class: game
 
+gates: tests on, map on, comments on, a11y stub(#8), credits on
+
 **streamslop digging game is a human-directed project. The human owner (corey) leads and
 reviews; the AI agent (Cline, in VS Code) implements. These rules are non-negotiable
 guardrails. Read this file before doing anything.**

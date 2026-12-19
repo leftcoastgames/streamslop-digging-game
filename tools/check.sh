@@ -11,3 +11,5 @@ if [ -n "$files" ]; then
 else
 	echo "no wardrobe bodies tracked — wardrobe law vacuously satisfied"
 fi
+godot --headless --path godot -s res://smoke.gd
+echo "STUB: a11y — adopt the godot audit (#8)"
