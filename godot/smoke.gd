@@ -1,7 +1,7 @@
-#!/gdscript
 extends SceneTree
-## smoke.gd — the headless smoke: the main scene loads and instantiates.
-## The regression family's floor (the full suites grow from here).
+## smoke.gd
+## Produces: the headless smoke verdict (SMOKE OK, or FAIL + exit 1)
+## Consumes: res://scenes/main.tscn
 func _init() -> void:
 	var packed: PackedScene = load("res://scenes/main.tscn")
 	if packed == null:
