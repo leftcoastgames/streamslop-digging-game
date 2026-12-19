@@ -4,6 +4,19 @@
 **Status:** living document. Amend only at milestone boundaries.
 **Dates:** none. Estimates are in weekends. If anyone asks when something ships: Q3.
 
+## Now
+
+- [x] migrate to the tracker: the ROADMAP skeleton, the stub, the flow gate (#6)
+
+## Next
+
+- [ ] draft the 0.0.3 MEMORY gate (#5)
+
+## Later
+
+- the ladder below IS the long horizon; 0.1.0–0.2.9 are carved at the
+  0.1.0 gate, by the human, out loud
+
 ## §1 How this document works
 
 - Milestones are gates, not dates. Each retires a specific risk, phrased as a question.
