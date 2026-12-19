@@ -1,6 +1,6 @@
 # instructions.md — Agent Rules for streamslop digging game
 
-**mode: build**
+**mode: experimental**
 
 class: game
 
