@@ -25,7 +25,7 @@ disagree, the design wins and the code is wrong.
 ```sh
 ./tools/check.sh                     # the comment law + the attribution law + the wardrobe law
 python3 tools/build_project_map.py   # the comment law + docs/PROJECT_MAP.md
-python3 tools/attr_lint.py           # every asset claimed in catalog.json
+python3 tools/asset_attribution_check.py --catalog godot/assets/catalog.json --assets godot/assets           # every asset claimed in catalog.json
 python3 tools/wardrobe_check.py      # the wardrobe law
 Godot --headless --import --path godot   # the headless import (CI runs it too)
 ```
@@ -45,7 +45,7 @@ milestone gates.
 ## Credits
 
 streamslop digging game is built by Corey Dunaway (corey@dunaway.io);
-asset credits are enforced by the catalog (`tools/attr_lint.py`) and
+asset credits are enforced by the catalog (`tools/asset_attribution_check.py --catalog godot/assets/catalog.json`) and
 documented in [`LICENSE.ASSETS`](LICENSE.ASSETS). The fleet conventions
 live in the [standards repo](https://github.com/leftcoastgames/standards).
 
