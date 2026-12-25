@@ -1,0 +1,1 @@
+../../standards/tools/asset_attribution_check.py
