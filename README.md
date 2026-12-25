@@ -8,7 +8,11 @@ forever.
 
 Built with Godot 4.7 (voxel terrain via the zylann.voxel addon).
 
+[![Documentation Status](https://readthedocs.org/projects/streamslop-digging-game/badge/?version=latest)](https://streamslop-digging-game.readthedocs.io/en/latest/)
+
 ## Status
+
+Status: experimental · pre-release — digging forever, the world accretes
 
 Pre-release; the roadmap lives in `docs/ROADMAP.md` (0.0.1 → 0.1.0 and
 beyond). The design law is `docs/GDD.md` — when behavior and design
