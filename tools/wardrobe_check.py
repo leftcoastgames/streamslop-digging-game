@@ -1,16 +1,7 @@
 #!/usr/bin/env python3
-"""Wardrobe export validator: gate the Blender-authored body GLBs.
-
-Reads a glTF-binary export of a wardrobe body (every piece skinned to the one
-armature) and checks the contract the runtime relies on: exactly one skin,
-clean node names, the universal-rig bones present, every mesh skinned with no
-zero-weight vertices, no scaled nodes, embedded buffers. It READS; it never
-writes or fixes geometry -- that is the automation boundary (dev_log Entry #4).
-
-Usage:
-    python3 tools/wardrobe_check.py BODY.glb [MORE.glb ...]
-
-Exit codes: 0 = every file passes; 1 = violations listed; 2 = usage/IO error.
+"""wardrobe_check.py — the Blender-authored body GLB validator.
+Produces: the contract verdict — 0 pass, 1 violations, 2 usage/IO error; it reads, never writes.
+Consumes: glTF-binary wardrobe bodies — one armature skin, clean names, no zero-weight vertices.
 """
 
 import json
@@ -152,6 +143,7 @@ def check_glb(path):
     state = {"ok": True}
 
     def fail(msg):
+        """Record a violation — flip the ok flag and append the FAIL line."""
         state["ok"] = False
         lines.append("FAIL " + msg)
 
