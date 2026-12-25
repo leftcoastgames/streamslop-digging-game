@@ -61,7 +61,8 @@ Standing commands (binary is the Godots-managed Godot 4.8; also wired into
 `.vscode/tasks.json`):
 
     ./tools/check.sh                                # the gate — comment law, attribution law, wardrobe law
-    python3 tools/attr_lint.py                      # exit 0 = every asset credited
+    python3 tools/asset_attribution_check.py --catalog godot/assets/catalog.json --assets godot/assets
+                                                    # exit 0 = every asset credited
     Godot --headless --editor --quit --path godot   # class rescan after adding/moving scripts
     Godot --path godot                              # run the game
 
@@ -82,7 +83,7 @@ reality.
 ## 6. The no-tests law and the feel checklist
 
 There are no automated gameplay tests. There will never be tests. CI enforces only the
-credits (`tools/attr_lint.py`) — nothing about gameplay. The feel checklist
+credits (`tools/asset_attribution_check.py --catalog godot/assets/catalog.json`) — nothing about gameplay. The feel checklist
 (`docs/ROADMAP.md` §4) is the entire regression suite; it is run by hand at every milestone
 gate, and a failed checkbox blocks the tag. Do not build test infrastructure. Do not
 "improve" this.

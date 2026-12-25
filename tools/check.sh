@@ -4,7 +4,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 python3 tools/build_project_map.py --skip EXPERIMENT
-python3 tools/attr_lint.py
+python3 tools/asset_attribution_check.py --catalog godot/assets/catalog.json --assets godot/assets
 files="$(git ls-files 'godot/assets/characters/wardrobe/*.glb')"
 if [ -n "$files" ]; then
 	python3 tools/wardrobe_check.py $files
