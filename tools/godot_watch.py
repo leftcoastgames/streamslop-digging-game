@@ -1,21 +1,7 @@
 #!/usr/bin/env python3
 """godot_watch.py — the godot-version watcher (standards issue #6).
-
-Dependabot has no godot ecosystem, so this watches for us: compare the
-repo's pinned engine version (godot/project.godot config/features)
-against the latest X.Y[.Z]-stable release on godotengine/godot, and
-open (or deduplicate) a godot-bump issue when a newer stable exists.
-The bump itself then rides the normal dev flow: issue -> pr.sh start
-<N> -> feature branch -> PR -> the full gates -> merge.
-
-Runs as the scheduled job in each godot repo's ci.yml (and on
-workflow_dispatch for manual checks). Needs only GITHUB_TOKEN +
-issues:write — it opens issues, never PRs, so the recursion rule and
-the cross-repo token wall never apply.
-
-Usage: godot_watch.py [--dry-run] [--target X.Y[.Z]]
-    --dry-run   print the verdict; never talk to the tracker
-    --target    pretend this version is the latest stable (testing)
+Compares the repo's pinned engine version against the latest stable.
+A newer stable opens (or deduplicates) a godot-bump issue, never a PR.
 """
 import json
 import re
@@ -31,6 +17,7 @@ ISSUE_LABEL = "godot-bump"
 
 
 def pinned_version():
+    """The engine version from godot/project.godot config/features."""
     text = PROJECT_GODOT.read_text(encoding="utf-8", errors="replace")
     match = FEATURES.search(text)
     if not match:
@@ -39,6 +26,7 @@ def pinned_version():
 
 
 def latest_stable():
+    """The newest X.Y[.Z]-stable release tag on godotengine/godot."""
     out = subprocess.run(
         ["gh", "api", "repos/godotengine/godot/releases?per_page=30"],
         capture_output=True, text=True, check=True)
@@ -50,10 +38,12 @@ def latest_stable():
 
 
 def version_key(version):
+    """The version as a tuple of ints, for the comparison."""
     return tuple(int(part) for part in version.split("."))
 
 
 def open_bump_issues():
+    """The repo's open godot-bump issues, for deduplication."""
     out = subprocess.run(
         ["gh", "issue", "list", "--label", ISSUE_LABEL, "--state", "open",
          "--json", "number,title"], capture_output=True, text=True)
@@ -61,6 +51,7 @@ def open_bump_issues():
 
 
 def ensure_label(dry_run):
+    """Create the godot-bump label unless --dry-run; existing is fine."""
     if dry_run:
         return
     subprocess.run(
@@ -70,6 +61,7 @@ def ensure_label(dry_run):
 
 
 def file_issue(version, release_url, dry_run):
+    """Open the bump issue, or print the verdict under --dry-run."""
     title = ISSUE_TITLE.format(version=version)
     body = (
         f"A newer godot stable shipped: [{version}-stable]({release_url}).\n\n"
@@ -96,6 +88,7 @@ def file_issue(version, release_url, dry_run):
 
 
 def main():
+    """Compare pinned against latest and file the bump issue when due."""
     argv = sys.argv[1:]
     dry_run = "--dry-run" in argv
     target = None

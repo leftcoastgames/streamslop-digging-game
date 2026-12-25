@@ -6,9 +6,9 @@ stays in Early Access for a very long time, during which the digging
 mechanic is never expanded — the world around it accretes unrelated systems
 forever.
 
-Built with Godot 4.7 (voxel terrain via the zylann.voxel addon).
-
 [![Documentation Status](https://readthedocs.org/projects/streamslop-digging-game/badge/?version=latest)](https://streamslop-digging-game.readthedocs.io/en/latest/)
+
+Built with Godot 4.7 (voxel terrain via the zylann.voxel addon).
 
 ## Status
 
