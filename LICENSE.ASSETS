@@ -14,6 +14,7 @@ Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
 |:---|:---|:---|:---|
 | zylann voxel engine addon | Zylann | MIT | `godot/addons/zylann.voxel/` (see its LICENSE.md) |
 | UAL2_Standard.glb | Quaternius | Ultimate Asset License 2.0 | `godot/assets/animations/ual2/` |
+| docs/assets/hero.png | Corey Dunaway | CC-BY-SA-4.0 | self-made — the README hero capture |
 | UAL1_Standard.glb | Quaternius | Ultimate Asset License 1.0 | `godot/assets/anims/quaternius/` |
 | stopwatch.glb | Pixabay contributor | Pixabay license | `godot/assets/meshes/pixabay/` |
 | Pixabay assets (staging) | various Pixabay contributors | Pixabay license | `assets_unimplemented/pixabay/` (git-ignored staging; see its LICENSE-PIXABAY.md) |

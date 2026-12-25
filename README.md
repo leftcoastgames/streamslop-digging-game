@@ -14,6 +14,8 @@ Built with Godot 4.7 (voxel terrain via the zylann.voxel addon).
 
 Status: experimental · pre-release — digging forever, the world accretes
 
+![streamslop — the hole, the shovel, and the HUD](docs/assets/hero.png)
+
 Pre-release; the roadmap lives in `docs/ROADMAP.md` (0.0.1 → 0.1.0 and
 beyond). The design law is `docs/GDD.md` — when behavior and design
 disagree, the design wins and the code is wrong.
