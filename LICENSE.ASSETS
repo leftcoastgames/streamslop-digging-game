@@ -20,5 +20,5 @@ Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
 | Pixabay assets (staging) | various Pixabay contributors | Pixabay license | `assets_unimplemented/pixabay/` (git-ignored staging; see its LICENSE-PIXABAY.md) |
 | Quaternius packs (staging) | Quaternius | Ultimate Asset License 2.0 | `assets_unimplemented/quaternius/` (git-ignored staging; see its LICENSE) |
 
-`tools/attr_lint.py` enforces the attribution law: every asset file under
+`tools/asset_attribution_check.py --catalog godot/assets/catalog.json` enforces the attribution law: every asset file under
 `godot/assets/` must be claimed in `godot/assets/catalog.json`.
