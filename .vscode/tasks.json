@@ -45,11 +45,11 @@
         },
         {
             "label": "streamslop: attribution lint",
-            "detail": "tools/attr_lint.py: exit 0 = every asset file under godot/assets/ is credited in catalog.json.",
+            "detail": "tools/asset_attribution_check.py --catalog godot/assets/catalog.json --assets godot/assets: exit 0 = every asset under godot/assets/ is credited.",
             "type": "shell",
             "command": "python3",
             "args": [
-                "tools/attr_lint.py"
+                "tools/asset_attribution_check.py --catalog godot/assets/catalog.json --assets godot/assets"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
