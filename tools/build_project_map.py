@@ -1,33 +1,7 @@
 #!/usr/bin/env python3
-"""
-build_project_map.py -- Godot project map generator + comment-style auditor.
-
-Crawls every .gd file under the project and enforces the house style:
-  1. Every file begins with a top docstring: exactly 3 consecutive `##` lines.
-  2. Every `func` has a docstring: exactly 1 `##` line directly above it, at
-     the same indent (`@annotations` between the two are tolerated).
-  3. Inside function bodies, comments are single `#` 1-liners: runs of 2+
-     consecutive comment lines, or stray `##` markers, are flagged.
-
-If everything conforms, writes docs/PROJECT_MAP.md -- a compact map of every
-file and function with its docstring, suitable for pasting into AI context.
-
-Usage:
-    python build_project_map.py           # audit, write map on success
-    python build_project_map.py --force   # write map even if audit fails
-
-Exit codes: 0 = ok | 1 = style violations | 2 = no .gd files found
-
-The canonical copy lives in standards/tools/ — repos carry identical
-copies; health.sh guards the drift. Per-repo shape comes from flags:
-
-    --project-dir godot         scan only that subtree of the repo; res://
-                                paths still strip a leading godot/
-    --skip EXPERIMENT           add a directory name to the skip set
-                                (repeatable; addons/ and dot-dirs always skip)
-    --palette scripts/render/palette.gd
-                                enable witchgame's palette law: no Color(...)
-                                literal outside the palette file or scripts/testing/
+"""build_project_map.py — the Godot map generator and comment auditor.
+Enforces the GDScript skin — 3 `##` header lines, one `##` per func, 1-line bodies.
+Writes docs/PROJECT_MAP.md on success; --force writes it even with findings.
 """
 
 from __future__ import annotations
@@ -56,6 +30,7 @@ PALETTE_LITERAL_RE = re.compile(r"\bColor\s*\(")
 
 @dataclass
 class FuncInfo:
+    """One function's qualified name, joined signature, docstring, and line."""
     qualname: str      # e.g. "Statthe desktop.enter" (inner-class qualified)
     signature: str     # full signature, joined if it spanned lines
     docstring: str
@@ -64,6 +39,7 @@ class FuncInfo:
 
 @dataclass
 class FileInfo:
+    """One file's res:// path, top docstring, functions, and issues."""
     res_path: str
     top_docstring: str = ""
     funcs: list = field(default_factory=list)
@@ -94,16 +70,17 @@ def is_docstring(line: str) -> bool:
 
 
 def is_comment(line: str) -> bool:
+    """True for any `#` or `##` comment line."""
     return line.strip().startswith("#")
 
 
 def indent_of(line: str) -> int:
+    """The leading whitespace width of a line."""
     return len(line) - len(line.lstrip())
 
 
 def blank_multiline_strings(lines: list) -> list:
-    """Blank lines inside triple-quoted strings so sample code inside them
-    can't be mistaken for real declarations."""
+    """Blank the lines inside triple-quoted strings, so samples cannot parse."""
     out, inside = [], False
     for line in lines:
         if inside:
@@ -119,6 +96,7 @@ def blank_multiline_strings(lines: list) -> list:
 # --- parsing ----------------------------------------------------------------
 
 def extract_top_docstring(lines: list, issues: list) -> str:
+    """Validate the leading `##` run; returns its text and appends issues."""
     run = 0
     while run < len(lines) and is_comment(lines[run]):
         run += 1
@@ -156,6 +134,7 @@ def scan_signature(lines: list, i: int):
 
 
 def extract_functions(lines: list, issues: list) -> list:
+    """Scan the lines for funcs; validates docstrings and body comments."""
     funcs = []
     class_stack = []                          # (indent, class name) for inner classes
 
@@ -260,9 +239,7 @@ def extract_functions(lines: list, issues: list) -> list:
 # --- streamslop adaptation ---------------------------------------------------
 
 def check_palette_literals(res_path: str, lines: list, issues: list) -> None:
-    """The palette law (--palette enables it): no Color(...) constructor
-    outside the palette file and scripts/testing/ -- shipped colors are
-    Palette constants, never literals."""
+    """The palette law: no Color(...) constructor outside the palette file."""
     if res_path == PALETTE_FILE or res_path.startswith("scripts/testing/"):
         return
     for n, line in enumerate(lines, 1):
@@ -277,6 +254,7 @@ def res_path_of(path: Path) -> str:
     return rel.as_posix()
 
 def parse_file(path: Path) -> FileInfo:
+    """Parse one .gd file into its map entry and issue list."""
     text = path.read_text(encoding="utf-8-sig", errors="replace")
     lines = blank_multiline_strings(text.splitlines())
     info = FileInfo(res_path=res_path_of(path))
@@ -288,6 +266,7 @@ def parse_file(path: Path) -> FileInfo:
 
 
 def find_gd_files() -> list:
+    """Every .gd under the scan root, with skips and dot-dirs removed."""
     scan_root = ROOT / PROJECT_DIR if PROJECT_DIR else ROOT
     files = []
     for p in sorted(scan_root.rglob(SCAN_GLOB)):
@@ -300,12 +279,14 @@ def find_gd_files() -> list:
 # --- output -----------------------------------------------------------------
 
 def display_signature(sig: str) -> str:
+    """The signature as the map shows it: flattened and func-less."""
     s = " ".join(sig.split())
     s = re.sub(r"^(?:static\s+)?func\s+", "", s)
     return s[:-1].strip() if s.endswith(":") else s.strip()
 
 
 def write_map(infos: list) -> None:
+    """Render and write docs/PROJECT_MAP.md from the parsed files."""
     n_funcs = sum(len(f.funcs) for f in infos)
     out = [
         "# PROJECT MAP",
@@ -326,6 +307,7 @@ def write_map(infos: list) -> None:
 
 
 def main() -> int:
+    """Run the audit, write the map per --force, and return the exit code."""
     global SKIP_DIRS, PROJECT_DIR, PALETTE_FILE
     ap = argparse.ArgumentParser(
         description="Audit GDScript comment style and generate docs/PROJECT_MAP.md.")

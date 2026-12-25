@@ -12,4 +12,5 @@ else
 	echo "no wardrobe bodies tracked — wardrobe law vacuously satisfied"
 fi
 godot --headless --path godot -s res://smoke.gd
-echo "STUB: a11y — adopt the godot audit (#8)"
+python3 tools/godot_a11y_audit.py --project-dir godot
+echo "a11y: the godot audit over every interactive node"
