@@ -24,8 +24,6 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@v7
-      - uses: leftcoastgames/standards/.github/actions/sibling-tools@main
-      - uses: leftcoastgames/standards/.github/actions/sibling-tools@main
       - run: python3 tools/godot_watch.py
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -35,6 +33,7 @@ jobs:
     if: github.event_name != 'schedule'
 
     runs-on: [self-hosted, linux, x64]
+      - uses: leftcoastgames/standards/.github/actions/sibling-tools@main
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
