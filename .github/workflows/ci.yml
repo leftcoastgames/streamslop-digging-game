@@ -42,7 +42,7 @@ jobs:
       - name: Comment law + PROJECT_MAP audit
         run: python3 tools/build_project_map.py --skip EXPERIMENT
       - name: Attribution law (catalog.json claims every asset)
-        run: python3 tools/attr_lint.py
+        run: python3 tools/asset_attribution_check.py --catalog godot/assets/catalog.json --assets godot/assets
       - name: Wardrobe law (the Blender-authored wardrobe bodies)
         run: |
           files="$(git ls-files 'godot/assets/characters/wardrobe/*.glb')"

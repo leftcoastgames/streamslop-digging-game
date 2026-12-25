@@ -29,7 +29,7 @@ never change is the player-facing experience:
 - Nothing ever happens in the hole.
 - The clang.
 
-Enforcement: corey's conscience. The credits gate (`tools/attr_lint.py`) runs
+Enforcement: corey's conscience. The credits gate (`tools/asset_attribution_check.py --catalog godot/assets/catalog.json`) runs
 locally at every change — there is no CI (removed 0.0.4 pt3.2, redundant). The
 credits matter more than the mechanic; this was always true of the genre.
 
@@ -268,7 +268,7 @@ everything in the game.
 - Every asset a player can see is introduced by a TV-style lower third — name — author —
   license — on a queue, ~2.5s cadence.
 - `godot/assets/catalog.json` is the law file: every asset file under `godot/assets/`
-  must carry a claim in it. `tools/attr_lint.py` enforces exactly this and
+  must carry a claim in it. `tools/asset_attribution_check.py --catalog godot/assets/catalog.json` enforces exactly this and
   nothing else, locally at every change.
 - The font is credited on boot, by the HUD rendered in it. The engine's
   ProceduralSkyMaterial is credited when the player looks up. The dirt texture credits
@@ -360,7 +360,7 @@ Last bullet: honest for exactly one build. Screenshot it.
   will excavate the backhoe. We will not have thought about it. It will be correct
   anyway.
 - There is no CI (removed 0.0.4 pt3.2 — it ran the credits check on github,
-  redundantly with the local gates). The credits gate (`attr_lint`) runs
+  redundantly with the local gates). The credits gate (`asset_attribution_check --catalog`) runs
   locally. There are no tests. There will never be tests. The feel checklist
   (ROADMAP §4) is the regression suite.
 - Version stays 0.x until the developer gets bored. 1.0 criteria: boredom. Not
