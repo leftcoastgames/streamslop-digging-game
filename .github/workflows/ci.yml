@@ -19,7 +19,7 @@ jobs:
   godot-watch:
     name: the godot-version watcher
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
     permissions:
       issues: write
     steps:
@@ -32,7 +32,7 @@ jobs:
     name: check
     if: github.event_name != 'schedule'
 
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ github.event_name == 'pull_request' && 'ubuntu-latest' || 'self-hosted' }}
     steps:
       - uses: leftcoastgames/standards/.github/actions/sibling-tools@main
       - uses: actions/checkout@v7
@@ -61,9 +61,15 @@ jobs:
 
   secrets:
     uses: leftcoastgames/standards/.github/workflows/secrets-scan.yml@main
+    with:
+      runner: ${{ github.event_name == 'push' && 'self-hosted' || 'ubuntu-latest' }}
+
 
   standards:
     uses: leftcoastgames/standards/.github/workflows/standards-check.yml@main
+    with:
+      runner: ${{ github.event_name == 'push' && 'self-hosted' || 'ubuntu-latest' }}
+
 
   flow:
     uses: leftcoastgames/standards/.github/workflows/flow-check.yml@main
