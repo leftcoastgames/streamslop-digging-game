@@ -42,12 +42,24 @@ milestone gates.
 
 ## Credits
 
-streamslop digging game is built by Corey Dunaway (corey@dunaway.io).
-Asset credits are enforced by the catalog
-(`godot/assets/catalog.json`), which itemizes every third-party asset
-with its license and source, and documented in
-[`LICENSE.ASSETS`](LICENSE.ASSETS). The fleet conventions live in the
-[standards repo](https://github.com/leftcoastgames/standards).
+Per the per-author rule, the 47 catalog assets roll up by author (the full
+asset-by-asset list lives in LICENSE.ASSETS and `godot/assets/catalog.json`):
+
+- **Quaternius**, CC0 and QAL 1.0: 15 meshes, characters, and animations.
+- **Kenney**, CC0: 8 fonts, sound effects, UI sprites, and voice clips.
+- **freesound_community**, Pixabay Content License: 6 ambient beds.
+- **alex_jauk**, Pixabay Content License: 3 ambient beds.
+- **dragon-studio**, Pixabay Content License: 2 ambient beds.
+- **HoliznaCC0**, CC0: 2 music tracks.
+- **ambientCG**, CC0: the ground texture.
+- **Godot Engine**, MIT: the sky shader.
+- **corey**, CC0 (from Quaternius CC0 sources): one character variant.
+- Single-asset contributors, Pixabay Content License: AlexGrohl (music),
+  Melodigne (music), febrianes86 (a prop mesh), subhamita,
+  the-vampires-monster, and zehendrew (ambient beds).
+- Single-asset contributors, CC0: omfgdude and Yoiyami (music).
+
+AI tooling: [GLM](https://z.ai) by z-ai: code and tooling assistance throughout.
 
 ## Licenses
 
